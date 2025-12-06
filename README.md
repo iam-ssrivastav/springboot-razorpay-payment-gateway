@@ -18,6 +18,28 @@ A full-featured Spring Boot application demonstrating Razorpay payment gateway i
 - **Frontend**: Thymeleaf, CSS3 with glassmorphism
 - **Payment**: Razorpay Java SDK
 
+## Architecture
+
+![Architecture Diagram](docs/architecture.png)
+
+### System Components
+
+| Layer | Components | Purpose |
+|-------|------------|---------|
+| **Client** | Landing, Login, Dashboard, Checkout | User interface with Razorpay.js |
+| **Security** | Spring Security, BCrypt, Sessions | Authentication & Authorization |
+| **Controllers** | Auth, Home, Order, Payment | REST endpoints & page rendering |
+| **Services** | Auth, Order, Razorpay | Business logic & payment processing |
+| **Repositories** | User, Order, Payment | Database operations |
+| **External** | H2 Database, Razorpay API | Data storage & payment gateway |
+
+## Payment Flow
+
+```
+User → Click Pay → Create Order (Backend) → Razorpay API → Order ID
+                                                              ↓
+User ← Success Page ← Verify Signature ← Payment Response ← Razorpay Popup
+```
 ## Quick Start
 
 ### Prerequisites
