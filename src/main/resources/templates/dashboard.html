@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TechStore</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛒 TechStore</a>
+            <div class="user-info">
+                <div class="user-avatar" th:text="${user.firstName.substring(0,1)}">U</div>
+                <span th:text="${user.fullName}">User Name</span>
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <h1>Welcome back, <span th:text="${user.firstName}">User</span>! 👋</h1>
+            <p>Browse our products or check your order history below.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Shop Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="glass-card product-card">
+                    <div class="icon">🎓</div>
+                    <h3>Spring Boot Mastery</h3>
+                    <p>Complete course covering Spring Boot from basics to advanced microservices.</p>
+                    <div class="price">₹999 <span>/ lifetime</span></div>
+                    <a th:href="@{/checkout(product='Spring Boot Mastery Course',amount=999)}"
+                        class="btn btn-success btn-block">Buy Now</a>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-card product-card">
+                    <div class="icon">📱</div>
+                    <h3>React Pro Templates</h3>
+                    <p>10+ premium React templates with modern design and animations.</p>
+                    <div class="price">₹1,499 <span>/ lifetime</span></div>
+                    <a th:href="@{/checkout(product='React Pro Templates Bundle',amount=1499)}"
+                        class="btn btn-success btn-block">Buy Now</a>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-card product-card">
+                    <div class="icon">🚀</div>
+                    <h3>DevOps Complete Bundle</h3>
+                    <p>Docker, Kubernetes, CI/CD pipelines, and cloud deployment guides.</p>
+                    <div class="price">₹2,999 <span>/ lifetime</span></div>
+                    <a th:href="@{/checkout(product='DevOps Complete Bundle',amount=2999)}"
+                        class="btn btn-success btn-block">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section">
+        <div class="container">
+            <div class="glass-card">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">Order History</h2>
+
+                <div th:if="${orders.isEmpty()}" class="empty-state">
+                    <div class="icon">📦</div>
+                    <p>No orders yet. Start shopping to see your orders here!</p>
+                </div>
+
+                <table th:if="${!orders.isEmpty()}" class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}">
+                            <td th:text="'#' + ${order.id}">Order ID</td>
+                            <td th:text="${order.productName}">Product Name</td>
+                            <td th:text="'₹' + ${order.amount}">Amount</td>
+                            <td>
+                                <span class="status-badge"
+                                    th:classappend="${order.status.name() == 'PAID' ? 'status-paid' : (order.status.name() == 'CREATED' ? 'status-created' : 'status-failed')}"
+                                    th:text="${order.status}">STATUS</span>
+                            </td>
+                            <td th:text="${#temporals.format(order.createdAt, 'dd MMM yyyy, HH:mm')}">Date</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 TechStore. Secure payments powered by Razorpay.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

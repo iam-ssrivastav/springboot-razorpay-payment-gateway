@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Premium Digital Products</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🛒 TechStore</a>
+            <ul class="nav-links">
+                <li><a href="/login" class="btn btn-secondary">Login</a></li>
+                <li><a href="/register" class="btn btn-primary">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Premium Digital Products</h1>
+            <p>Discover our collection of premium courses, templates, and digital assets.
+                Secure payments powered by Razorpay.</p>
+            <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="glass-card product-card">
+                    <div class="icon">🎓</div>
+                    <h3>Spring Boot Mastery</h3>
+                    <p>Complete course covering Spring Boot from basics to advanced microservices.</p>
+                    <div class="price">₹999 <span>/ lifetime</span></div>
+                    <a href="/login" class="btn btn-success btn-block">Buy Now</a>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-card product-card">
+                    <div class="icon">📱</div>
+                    <h3>React Pro Templates</h3>
+                    <p>10+ premium React templates with modern design and animations.</p>
+                    <div class="price">₹1,499 <span>/ lifetime</span></div>
+                    <a href="/login" class="btn btn-success btn-block">Buy Now</a>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-card product-card">
+                    <div class="icon">🚀</div>
+                    <h3>DevOps Complete Bundle</h3>
+                    <p>Docker, Kubernetes, CI/CD pipelines, and cloud deployment guides.</p>
+                    <div class="price">₹2,999 <span>/ lifetime</span></div>
+                    <a href="/login" class="btn btn-success btn-block">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="products-grid">
+                <div class="glass-card product-card">
+                    <div class="icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>All transactions are secured with Razorpay's enterprise-grade security.</p>
+                </div>
+                <div class="glass-card product-card">
+                    <div class="icon">⚡</div>
+                    <h3>Instant Access</h3>
+                    <p>Get immediate access to your purchased products after payment.</p>
+                </div>
+                <div class="glass-card product-card">
+                    <div class="icon">💬</div>
+                    <h3>24/7 Support</h3>
+                    <p>Our support team is always ready to help you with any queries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 TechStore. Secure payments powered by Razorpay.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - TechStore</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <div class="result-container">
+        <div class="glass-card result-card">
+            <div class="result-icon success">✓</div>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for your purchase. Your order has been confirmed.</p>
+
+            <div class="result-details">
+                <div class="result-details-item">
+                    <span class="label">Order ID</span>
+                    <span class="value" th:text="'#' + ${order.id}">#123</span>
+                </div>
+                <div class="result-details-item">
+                    <span class="label">Payment ID</span>
+                    <span class="value" th:text="${paymentId}">pay_xxx</span>
+                </div>
+                <div class="result-details-item">
+                    <span class="label">Product</span>
+                    <span class="value" th:text="${order.productName}">Product Name</span>
+                </div>
+                <div class="result-details-item">
+                    <span class="label">Amount Paid</span>
+                    <span class="value" th:text="'₹' + ${order.amount}">₹999</span>
+                </div>
+            </div>
+
+            <a href="/dashboard" class="btn btn-primary btn-block btn-lg">
+                Go to Dashboard
+            </a>
+
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+                A confirmation email has been sent to your registered email address.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

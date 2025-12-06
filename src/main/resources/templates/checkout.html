@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechStore</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p class="loading-text">Processing your payment...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/dashboard" class="logo">🛒 TechStore</a>
+            <div class="user-info">
+                <span th:text="${user.fullName}">User Name</span>
+                <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="glass-card checkout-card">
+            <h2 style="text-align: center; margin-bottom: 30px;">Complete Your Purchase</h2>
+
+            <div class="order-summary">
+                <div class="order-summary-item">
+                    <span>Product</span>
+                    <span th:text="${productName}">Product Name</span>
+                </div>
+                <div class="order-summary-item">
+                    <span>Price</span>
+                    <span th:text="'₹' + ${amount}">₹999</span>
+                </div>
+                <div class="order-summary-item">
+                    <span>Total</span>
+                    <span th:text="'₹' + ${amount}">₹999</span>
+                </div>
+            </div>
+
+            <div
+                style="margin-bottom: 20px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                <p style="margin: 0; color: #10b981; font-size: 0.9rem;">
+                    🔒 Secure payment powered by Razorpay. Your card details are encrypted.
+                </p>
+            </div>
+
+            <button id="payBtn" class="btn btn-success btn-block btn-lg">
+                Pay ₹<span th:text="${amount}">999</span>
+            </button>
+
+            <p style="text-align: center; margin-top: 20px; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+                By completing this purchase, you agree to our Terms of Service.
+            </p>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        const productName = [[${ productName }]];
+        const amount = [[${ amount }]];
+        const customerName = [[${ user.fullName }]];
+        const customerEmail = [[${ user.email }]];
+
+        document.getElementById('payBtn').addEventListener('click', async function () {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+
+            try {
+                // Create order on backend
+                const orderResponse = await fetch('/api/orders/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        productName: productName,
+                        productDescription: productName,
+                        amount: amount
+                    })
+                });
+
+                if (!orderResponse.ok) {
+                    throw new Error('Failed to create order');
+                }
+
+                const orderData = await orderResponse.json();
+                loadingOverlay.style.display = 'none';
+
+                // Configure Razorpay options
+                const options = {
+                    key: orderData.razorpayKeyId,
+                    amount: orderData.amountInPaise,
+                    currency: orderData.currency,
+                    name: 'TechStore',
+                    description: orderData.productName,
+                    order_id: orderData.razorpayOrderId,
+                    prefill: {
+                        name: customerName,
+                        email: customerEmail,
+                    },
+                    theme: {
+                        color: '#6366f1'
+                    },
+                    handler: async function (response) {
+                        loadingOverlay.style.display = 'flex';
+
+                        // Verify payment on backend
+                        try {
+                            const verifyResponse = await fetch('/api/payment/verify', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_signature: response.razorpay_signature
+                                })
+                            });
+
+                            const verifyData = await verifyResponse.json();
+
+                            if (verifyData.status === 'success') {
+                                window.location.href = '/payment/success?orderId=' +
+                                    response.razorpay_order_id + '&paymentId=' +
+                                    response.razorpay_payment_id;
+                            } else {
+                                window.location.href = '/payment/failure?orderId=' +
+                                    response.razorpay_order_id + '&reason=Verification failed';
+                            }
+                        } catch (error) {
+                            window.location.href = '/payment/failure?reason=' +
+                                encodeURIComponent(error.message);
+                        }
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            loadingOverlay.style.display = 'none';
+                        }
+                    }
+                };
+
+                // Open Razorpay checkout
+                const rzp = new Razorpay(options);
+                rzp.on('payment.failed', function (response) {
+                    window.location.href = '/payment/failure?orderId=' +
+                        orderData.razorpayOrderId + '&reason=' +
+                        encodeURIComponent(response.error.description);
+                });
+                rzp.open();
+
+            } catch (error) {
+                loadingOverlay.style.display = 'none';
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+
+</html>

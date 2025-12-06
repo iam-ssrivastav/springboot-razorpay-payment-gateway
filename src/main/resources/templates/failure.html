@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed - TechStore</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <div class="result-container">
+        <div class="glass-card result-card">
+            <div class="result-icon failure">✕</div>
+            <h2>Payment Failed</h2>
+            <p th:text="${reason}">Something went wrong with your payment.</p>
+
+            <div class="result-details">
+                <div class="result-details-item">
+                    <span class="label">What happened?</span>
+                    <span class="value">Your payment could not be processed</span>
+                </div>
+                <div class="result-details-item">
+                    <span class="label">Amount</span>
+                    <span class="value">Not charged</span>
+                </div>
+            </div>
+
+            <a href="/dashboard" class="btn btn-primary btn-block btn-lg">
+                Try Again
+            </a>
+
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+                If the problem persists, please contact our support team.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
